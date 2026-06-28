@@ -1,0 +1,471 @@
+
+/* ============================================================
+   TOKENS DE DISEÑO
+   Paleta tipo street-food: cálida y apetitosa
+   ============================================================ */
+:root {
+  --cream:   #FBF3E7;
+  --card:    #FFFFFF;
+  --ink:     #2A1A12;
+  --muted:   #8A7363;
+  --tomato:  #E0492B;
+  --tomato-d:#C13A20;
+  --mustard: #F4A93C;
+  --leaf:    #4C7A34;
+  --line:    #EFE2D0;
+  --shadow:  0 8px 24px rgba(42, 26, 18, .10);
+  --radius:  20px;
+}
+
+/* ============================================================
+   REINICIO GENERAL
+   ============================================================ */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 96px;
+}
+
+/* ============================================================
+   HEADER + MENÚ HAMBURGUESA
+   ============================================================ */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--ink);
+  color: var(--cream);
+  box-shadow: 0 2px 12px rgba(0,0,0,.18);
+}
+
+.topbar {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: .2px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo .dot {
+  color: var(--mustard);
+}
+
+/* Botón hamburguesa */
+.hamburger {
+  margin-left: auto;
+  background: rgba(255,255,255,.08);
+  border: none;
+  color: var(--cream);
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  font-size: 1.4rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background .15s ease;
+}
+
+.hamburger:hover {
+  background: rgba(255,255,255,.16);
+}
+
+.hamburger:focus-visible {
+  outline: 3px solid var(--mustard);
+  outline-offset: 2px;
+}
+
+/* Navegación */
+nav#menu {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+nav#menu ul {
+  list-style: none;
+  display: flex;
+  gap: 6px;
+  padding: 0 20px 14px;
+}
+
+nav#menu a {
+  color: var(--cream);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: .95rem;
+  padding: 8px 14px;
+  border-radius: 10px;
+  opacity: .85;
+  transition: background .15s ease, opacity .15s ease;
+}
+
+nav#menu a:hover {
+  background: rgba(255,255,255,.10);
+  opacity: 1;
+}
+
+nav#menu a.active {
+  background: rgba(255,255,255,.16);
+  opacity: 1;
+}
+
+/* ============================================================
+   SECCIONES NAVEGABLES
+   ============================================================ */
+.section {
+  display: none;
+}
+
+.section.active {
+  display: block;
+}
+
+/* ============================================================
+   HERO / TÍTULO
+   ============================================================ */
+.hero {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 28px 20px 8px;
+}
+
+.hero .eyebrow {
+  color: var(--tomato);
+  font-weight: 600;
+  font-size: .8rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.8rem, 6vw, 2.6rem);
+  line-height: 1.1;
+  margin-top: 4px;
+}
+
+.hero p {
+  color: var(--muted);
+  margin-top: 6px;
+  max-width: 46ch;
+}
+
+/* Caja informativa de inicio */
+.info-box {
+  max-width: 640px;
+  margin: 20px auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+
+.info-box h2 {
+  font-family: 'Fredoka', sans-serif;
+  margin-bottom: 8px;
+}
+
+.info-box p {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* ============================================================
+   GRID DE TARJETAS
+   Móvil: 1 columna
+   Tablet: 2 columnas
+   Escritorio: 3 columnas
+   ============================================================ */
+.grid {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(42,26,18,.14);
+}
+
+.emoji {
+  font-size: 3rem;
+  line-height: 1;
+  background: linear-gradient(135deg, #FFF1DC, #FFE2C2);
+  width: 84px;
+  height: 84px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 12px;
+}
+
+.card h3 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.card .desc {
+  color: var(--muted);
+  font-size: .9rem;
+  margin-top: 4px;
+  flex: 1;
+  line-height: 1.4;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  gap: 10px;
+}
+
+.price {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+
+/* ============================================================
+   BOTONES TÁCTILES
+   ============================================================ */
+.btn-add {
+  background: var(--tomato);
+  color: #fff;
+  border: none;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 12px 18px;
+  min-height: 46px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background .15s ease, transform .08s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-add:hover {
+  background: var(--tomato-d);
+}
+
+.btn-add:active {
+  transform: scale(.96);
+}
+
+.btn-add:focus-visible {
+  outline: 3px solid var(--mustard);
+  outline-offset: 2px;
+}
+
+.btn-add.added {
+  background: var(--leaf);
+}
+
+/* ============================================================
+   VISTA DEL PEDIDO
+   ============================================================ */
+.pedido-card {
+  max-width: 640px;
+  margin: 20px auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+
+.pedido-card h2 {
+  font-family: 'Fredoka', sans-serif;
+  margin-bottom: 12px;
+}
+
+.pedido-card ul {
+  list-style: none;
+  margin-bottom: 18px;
+}
+
+.pedido-card li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.pedido-card h3 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.4rem;
+  margin-bottom: 14px;
+}
+
+.btn-clear {
+  background: var(--tomato);
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  min-height: 46px;
+  border-radius: 12px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background .15s ease, transform .08s ease;
+}
+
+.btn-clear:hover {
+  background: var(--tomato-d);
+}
+
+.btn-clear:active {
+  transform: scale(.96);
+}
+
+/* ============================================================
+   BARRA DE PEDIDOS FIJA
+   ============================================================ */
+.order-bar {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(640px, calc(100% - 28px));
+  background: var(--ink);
+  color: var(--cream);
+  border-radius: 16px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 12px 32px rgba(0,0,0,.28);
+  z-index: 30;
+}
+
+.order-bar .label {
+  font-size: .8rem;
+  color: #d9c7b6;
+}
+
+.order-bar .count {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: 1.4rem;
+}
+
+.order-bar .badge {
+  background: var(--tomato);
+  color: #fff;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  min-width: 40px;
+  text-align: center;
+}
+
+/* Animación del contador */
+.bump {
+  animation: bump .3s ease;
+}
+
+@keyframes bump {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+/* ============================================================
+   MEDIA QUERIES RESPONSIVE
+   ============================================================ */
+
+/* Tablet */
+@media (min-width: 600px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Escritorio */
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .hamburger {
+    display: none;
+  }
+
+  nav#menu {
+    display: block !important;
+  }
+
+  nav#menu ul {
+    padding-top: 0;
+  }
+}
+
+/* Móvil y tablet pequeña */
+@media (max-width: 899px) {
+  nav#menu {
+    display: none;
+  }
+
+  nav#menu.open {
+    display: block;
+  }
+
+  nav#menu ul {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  nav#menu a {
+    display: block;
+    padding: 12px 20px;
+  }
+}
+
+/* Accesibilidad: reduce animaciones si el usuario lo prefiere */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

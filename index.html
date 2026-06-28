@@ -1,0 +1,267 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Menú Digital Restaurante</title>
+
+  <!-- Fuentes solicitadas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Archivo CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ENCABEZADO -->
+  <header>
+    <div class="topbar">
+      <div class="logo">
+        🍔 Street Menu<span class="dot">.</span>
+      </div>
+
+      <button class="hamburger" id="menuBtn" aria-label="Abrir menú">
+        ☰
+      </button>
+    </div>
+
+    <!-- MENÚ DE NAVEGACIÓN -->
+    <nav id="menu">
+      <ul>
+        <li><a href="#" class="menu-link active" data-section="inicio">Inicio</a></li>
+        <li><a href="#" class="menu-link" data-section="platos">Platos</a></li>
+        <li><a href="#" class="menu-link" data-section="bebidas">Bebidas</a></li>
+        <li><a href="#" class="menu-link" data-section="pedido">Pedido</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- SECCIÓN INICIO -->
+  <section class="section active" id="inicio">
+    <div class="hero">
+      <span class="eyebrow">Menú digital táctil</span>
+      <h1>Bienvenido a Street Menu</h1>
+      <p>
+        Consulta la carta desde tu celular, agrega productos al pedido y revisa
+        el total sin instalar ninguna aplicación.
+      </p>
+    </div>
+
+    <div class="info-box">
+      <h2>¿Cómo funciona?</h2>
+      <p>
+        El cliente escanea el código QR de la mesa, revisa los platos y bebidas,
+        agrega productos al pedido y visualiza el total acumulado.
+      </p>
+    </div>
+  </section>
+
+  <!-- SECCIÓN PLATOS -->
+  <section class="section" id="platos">
+    <div class="hero">
+      <span class="eyebrow">Carta principal</span>
+      <h1>Platos disponibles</h1>
+      <p>Selecciona tus platos favoritos tocando el botón agregar.</p>
+    </div>
+
+    <main class="grid">
+
+      <article class="card">
+        <div class="emoji">🍔</div>
+        <h3>Hamburguesa Clásica</h3>
+        <p class="desc">
+          Carne artesanal, queso, lechuga, tomate y salsa de la casa.
+        </p>
+        <div class="row">
+          <span class="price">S/ 18.00</span>
+          <button class="btn-add" data-name="Hamburguesa Clásica" data-price="18">
+            Agregar
+          </button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="emoji">🍕</div>
+        <h3>Pizza Personal</h3>
+        <p class="desc">
+          Masa crocante, queso mozzarella, jamón y orégano.
+        </p>
+        <div class="row">
+          <span class="price">S/ 16.00</span>
+          <button class="btn-add" data-name="Pizza Personal" data-price="16">
+            Agregar
+          </button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="emoji">🌮</div>
+        <h3>Tacos Mixtos</h3>
+        <p class="desc">
+          Tortillas suaves con pollo, carne, verduras y salsa especial.
+        </p>
+        <div class="row">
+          <span class="price">S/ 15.00</span>
+          <button class="btn-add" data-name="Tacos Mixtos" data-price="15">
+            Agregar
+          </button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="emoji">🍟</div>
+        <h3>Papas Street</h3>
+        <p class="desc">
+          Papas fritas crocantes con queso fundido y tocino.
+        </p>
+        <div class="row">
+          <span class="price">S/ 12.00</span>
+          <button class="btn-add" data-name="Papas Street" data-price="12">
+            Agregar
+          </button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="emoji">🍗</div>
+        <h3>Alitas BBQ</h3>
+        <p class="desc">
+          Alitas bañadas en salsa BBQ con papas doradas.
+        </p>
+        <div class="row">
+          <span class="price">S/ 20.00</span>
+          <button class="btn-add" data-name="Alitas BBQ" data-price="20">
+            Agregar
+          </button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="emoji">🥪</div>
+        <h3>Sándwich Especial</h3>
+        <p class="desc">
+          Pan artesanal, pollo, queso, verduras frescas y crema especial.
+        </p>
+        <div class="row">
+          <span class="price">S/ 14.00</span>
+          <button class="btn-add" data-name="Sándwich Especial" data-price="14">
+            Agregar
+          </button>
+        </div>
+      </article>
+
+    </main>
+  </section>
+
+  <!-- SECCIÓN BEBIDAS -->
+  <section class="section" id="bebidas">
+    <div class="hero">
+      <span class="eyebrow">Bebidas</span>
+      <h1>Bebidas disponibles</h1>
+      <p>Agrega una bebida para acompañar tu pedido.</p>
+    </div>
+
+    <main class="grid">
+
+      <article class="card">
+        <div class="emoji">🥤</div>
+        <h3>Gaseosa Personal</h3>
+        <p class="desc">
+          Bebida helada personal para acompañar tu comida.
+        </p>
+        <div class="row">
+          <span class="price">S/ 5.00</span>
+          <button class="btn-add" data-name="Gaseosa Personal" data-price="5">
+            Agregar
+          </button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="emoji">🍹</div>
+        <h3>Limonada Frozen</h3>
+        <p class="desc">
+          Limonada refrescante con hielo frappé y hierbabuena.
+        </p>
+        <div class="row">
+          <span class="price">S/ 8.00</span>
+          <button class="btn-add" data-name="Limonada Frozen" data-price="8">
+            Agregar
+          </button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="emoji">🧃</div>
+        <h3>Jugo Natural</h3>
+        <p class="desc">
+          Jugo de frutas naturales preparado al momento.
+        </p>
+        <div class="row">
+          <span class="price">S/ 7.00</span>
+          <button class="btn-add" data-name="Jugo Natural" data-price="7">
+            Agregar
+          </button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="emoji">☕</div>
+        <h3>Café Americano</h3>
+        <p class="desc">
+          Café caliente, ideal para acompañar un postre o snack.
+        </p>
+        <div class="row">
+          <span class="price">S/ 6.00</span>
+          <button class="btn-add" data-name="Café Americano" data-price="6">
+            Agregar
+          </button>
+        </div>
+      </article>
+
+    </main>
+  </section>
+
+  <!-- SECCIÓN PEDIDO -->
+  <section class="section" id="pedido">
+    <div class="hero">
+      <span class="eyebrow">Resumen</span>
+      <h1>Mi pedido</h1>
+      <p>Revisa los productos agregados y el total acumulado.</p>
+    </div>
+
+    <div class="pedido-card">
+      <h2>Detalle del pedido</h2>
+
+      <ul id="listaPedido">
+        <li>Aún no agregaste productos.</li>
+      </ul>
+
+      <h3 id="totalPedidoVista">Total: S/ 0.00</h3>
+
+      <button id="vaciarPedido" class="btn-clear">
+        Vaciar pedido
+      </button>
+    </div>
+  </section>
+
+  <!-- BARRA FIJA DEL PEDIDO -->
+  <section class="order-bar">
+    <div>
+      <div class="label">Productos agregados</div>
+      <div class="count" id="totalText">Total: S/ 0.00</div>
+    </div>
+
+    <div class="badge" id="countBadge">0</div>
+  </section>
+
+  <!-- Archivo JavaScript -->
+  <script src="javascript.js"></script>
+</body>
+</html>
+```
